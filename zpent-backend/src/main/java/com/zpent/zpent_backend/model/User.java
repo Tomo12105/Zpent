@@ -1,4 +1,4 @@
-package com.zpent.zpent_backend;
+package com.zpent.zpent_backend.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
