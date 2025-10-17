@@ -1,12 +1,23 @@
-import TransactionList from './components/TransactionList.jsx';
-import './App.css';
+import { useState, useEffect } from 'react';
+import Onboarding from './pages/Onboarding';
+import Dashboard from './pages/Dashboard';
 
 function App() {
-    return (
-        <div className="App">
-            <h1>Zpent - Finance Tracker</h1>
-            <TransactionList />
-        </div>
+    const [isOnboarded, setIsOnboarded] = useState(false);
+
+    useEffect(() => {
+        const onboardingComplete = localStorage.getItem('onboardingComplete');
+        setIsOnboarded(onboardingComplete === 'true');
+    }, []);
+
+    const handleOnboardingComplete = () => {
+        setIsOnboarded(true);
+    };
+
+    return isOnboarded ? (
+        <Dashboard />
+    ) : (
+        <Onboarding onComplete={handleOnboardingComplete} />
     );
 }
 
